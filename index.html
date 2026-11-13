@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bergdahl App</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Material Symbols (https://fonts.google.com/icons) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
+
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/settings.js" defer></script>
+  <script src="js/search.js" defer></script>
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===== Top bar: app icon + name left, search centre, action icons right ===== -->
+    <header class="topbar">
+      <div class="topbar-start">
+        <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+          <span class="icon">menu</span>
+        </button>
+
+        <!-- App icon and name on the left, linking to the first page. Replace assets/app-icon.svg per app; the name comes from <title>. -->
+        <a class="app-title" href="#">
+          <img class="app-icon" src="assets/app-icon.svg" alt="" width="32" height="32">
+          <span class="app-name" data-app-name></span>
+        </a>
+      </div>
+
+      <!-- Search, centred. js/search.js searches the pages; Ctrl/⌘ K focuses it. -->
+      <div class="search" data-search>
+        <div class="search-field">
+          <span class="icon">search</span>
+          <input type="search" placeholder="Search" aria-label="Search" autocomplete="off"
+                 role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" data-search-input>
+          <kbd class="search-shortcut" data-search-shortcut>Ctrl K</kbd>
+          <button class="icon-button search-close" type="button" aria-label="Close search" data-search-close>
+            <span class="icon">close</span>
+          </button>
+        </div>
+        <ul class="search-results" id="search-results" role="listbox" aria-label="Search results" hidden data-search-results></ul>
+      </div>
+
+      <div class="topbar-actions">
+        <!-- Shown on phones, where the search field is collapsed -->
+        <button class="icon-button search-open" type="button" aria-label="Search" title="Search" data-search-open>
+          <span class="icon">search</span>
+        </button>
+        <!-- Add app-specific action icons here, before the theme toggle. -->
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Theme: system" title="Theme: system">
+          <span class="icon">brightness_auto</span>
+        </button>
+
+        <!-- Account menu: always last -->
+        <div class="dropdown" data-dropdown>
+          <button class="icon-button" type="button" data-dropdown-toggle aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" aria-label="Account" title="Account">
+            <span class="icon">account_circle</span>
+          </button>
+          <div class="dropdown-menu" id="account-menu" role="menu" hidden>
+            <div class="dropdown-header" data-user-name></div>
+            <a class="dropdown-item" href="#account" role="menuitem"><span class="icon">person</span>Account</a>
+            <button class="dropdown-item" type="button" role="menuitem" data-logout><span class="icon">logout</span>Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== Left menu ===== -->
+    <nav class="sidebar" id="sidebar" aria-label="Main">
+      <ul class="nav">
+        <li><a class="nav-link" href="#home"><span class="icon">home</span>Home</a></li>
+        <!-- Menu group with sub pages. The button only opens and closes the group. -->
+        <li class="nav-group" data-nav-group>
+          <button class="nav-link nav-group-toggle" type="button" aria-expanded="false" aria-controls="nav-dashboard">
+            <span class="icon">dashboard</span>Dashboard<span class="icon nav-chevron">expand_more</span>
+          </button>
+          <ul class="nav nav-sub" id="nav-dashboard" hidden>
+            <li><a class="nav-link" href="#dashboard">Overview</a></li>
+            <li><a class="nav-link" href="#reports">Reports</a></li>
+            <li><a class="nav-link" href="#activity">Activity</a></li>
+          </ul>
+        </li>
+        <li class="nav-section">System</li>
+        <li><a class="nav-link" href="#settings"><span class="icon">settings</span>Settings</a></li>
+        <li><a class="nav-link" href="#about"><span class="icon">info</span>About</a></li>
+      </ul>
+    </nav>
+    <div class="scrim"></div>
+
+    <!-- ===== Pages: one <section class="page" data-page="..."> per menu entry ===== -->
+    <main class="main">
+
+      <section class="page" data-page="home">
+        <header class="page-header">
+          <h1>Home</h1>
+          <p>Start building your app here.</p>
+        </header>
+        <div class="card">
+          <h2>Welcome</h2>
+          <p>This is the Bergdahl web app template. Replace these pages with your own content.</p>
+          <a class="button" href="#dashboard"><span class="icon">arrow_forward</span>Open dashboard</a>
+        </div>
+      </section>
+
+      <section class="page" data-page="dashboard" hidden>
+        <header class="page-header">
+          <p class="breadcrumb">Dashboard</p>
+          <h1>Overview</h1>
+          <p>An example page using cards in a responsive grid.</p>
+        </header>
+        <div class="grid">
+          <div class="card">
+            <header class="card-header"><span class="icon">insights</span><h2>First</h2></header>
+            <p class="muted">Example card.</p>
+          </div>
+          <div class="card">
+            <header class="card-header"><span class="icon">schedule</span><h2>Second</h2></header>
+            <p class="muted">Example card.</p>
+          </div>
+          <div class="card">
+            <header class="card-header"><span class="icon">task_alt</span><h2>Third</h2></header>
+            <p class="muted">Example card.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sub pages under Dashboard: the breadcrumb names the menu group -->
+      <section class="page" data-page="reports" hidden>
+        <header class="page-header">
+          <p class="breadcrumb">Dashboard</p>
+          <h1>Reports</h1>
+          <p>An example sub page with a table.</p>
+        </header>
+        <div class="card">
+          <header class="card-header"><span class="icon">description</span><h2>Monthly reports</h2></header>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>Month</th><th>Items</th><th>Status</th><th class="num">Total</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>October 2026</td><td>128</td><td>Final</td><td class="num">12 480</td></tr>
+                <tr><td>September 2026</td><td>116</td><td>Final</td><td class="num">11 205</td></tr>
+                <tr><td>August 2026</td><td>97</td><td>Final</td><td class="num">9 870</td></tr>
+                <tr><td>November 2026</td><td>54</td><td class="muted">In progress</td><td class="num">5 310</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page="activity" hidden>
+        <header class="page-header">
+          <p class="breadcrumb">Dashboard</p>
+          <h1>Activity</h1>
+          <p>An example sub page with a list.</p>
+        </header>
+        <div class="card">
+          <header class="card-header"><span class="icon">history</span><h2>Recent activity</h2></header>
+          <ul class="list">
+            <li><span class="icon">login</span><span>Signed in<small class="muted">Today, 09:12</small></span></li>
+            <li><span class="icon">edit</span><span>Settings changed<small class="muted">Yesterday, 16:40</small></span></li>
+            <li><span class="icon">description</span><span>October report finished<small class="muted">1 November, 08:00</small></span></li>
+            <li><span class="icon">person_add</span><span>Account created<small class="muted">12 October, 14:05</small></span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="page" data-page="settings" hidden>
+        <header class="page-header">
+          <h1>Settings</h1>
+          <p>Example settings. Saved in this browser only.</p>
+        </header>
+
+        <form class="settings-form" data-settings-form>
+          <div class="card">
+            <header class="card-header"><span class="icon">tune</span><h2>General</h2></header>
+            <div class="form-grid">
+              <label class="field">
+                <span>Display name</span>
+                <input name="displayName" type="text" placeholder="Your name">
+              </label>
+              <label class="field">
+                <span>Email</span>
+                <input name="email" type="email" placeholder="name@example.com">
+              </label>
+              <label class="field">
+                <span>Language</span>
+                <span class="select">
+                  <select name="language">
+                    <option value="en" selected>English</option>
+                    <option value="sv">Svenska</option>
+                    <option value="de">Deutsch</option>
+                  </select>
+                </span>
+              </label>
+              <label class="field">
+                <span>Time zone</span>
+                <span class="select">
+                  <select name="timeZone">
+                    <option value="Europe/Stockholm" selected>Europe/Stockholm</option>
+                    <option value="Europe/London">Europe/London</option>
+                    <option value="UTC">UTC</option>
+                    <option value="America/New_York">America/New_York</option>
+                  </select>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <header class="card-header"><span class="icon">notifications</span><h2>Notifications</h2></header>
+            <div class="form-stack">
+              <label class="check">
+                <input name="notifyEmail" type="checkbox" checked>
+                <span>Email notifications<small class="field-hint">Get an email when something needs your attention.</small></span>
+              </label>
+              <label class="check">
+                <input name="notifyPush" type="checkbox">
+                <span>Push notifications<small class="field-hint">Show notifications in this browser.</small></span>
+              </label>
+              <label class="check">
+                <input name="weeklySummary" type="checkbox" checked>
+                <span>Weekly summary<small class="field-hint">A short overview every Monday morning.</small></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <header class="card-header"><span class="icon">sync</span><h2>Data</h2></header>
+            <div class="form-grid">
+              <label class="field">
+                <span>Refresh interval</span>
+                <span class="select">
+                  <select name="refreshInterval">
+                    <option value="0">Manual</option>
+                    <option value="30">Every 30 seconds</option>
+                    <option value="60" selected>Every minute</option>
+                    <option value="300">Every 5 minutes</option>
+                  </select>
+                </span>
+              </label>
+              <label class="field">
+                <span>Server address</span>
+                <input name="serverUrl" type="url" placeholder="https://example.com/api">
+                <small class="field-hint">Leave empty to use the default server.</small>
+              </label>
+            </div>
+            <div class="form-stack">
+              <label class="check">
+                <input name="offlineCache" type="checkbox" checked>
+                <span>Keep data for offline use</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="button" type="submit"><span class="icon">save</span>Save</button>
+            <button class="button secondary" type="button" data-settings-reset><span class="icon">restart_alt</span>Reset to defaults</button>
+            <span class="form-status" data-settings-status role="status"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Reached from the account menu, not the left menu -->
+      <section class="page" data-page="account" hidden>
+        <header class="page-header">
+          <h1>Account</h1>
+          <p>Your account details.</p>
+        </header>
+        <div class="card">
+          <dl class="details">
+            <dt>User name</dt>
+            <dd data-user-name></dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="page" data-page="about" hidden>
+        <header class="page-header">
+          <h1>About</h1>
+          <p>Information about this app.</p>
+        </header>
+        <div class="card">
+          <p>Made by Jonny Bergdahl.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===== Bottom bar ===== -->
+    <!-- The app name is taken from <title>, the year is the current year. Point the link at the app's own repo. -->
+    <footer class="footer">
+      <p><span data-app-name></span>, Copyright&copy; <span data-year></span>, Jonny Bergdahl, <a href="https://github.com/jonnybergdahl/Web_Bergdahl_Template">GitHub</a></p>
+    </footer>
+
+  </div>
+
+  <!-- ===== Login (shown instead of .app when signed out) ===== -->
+  <div class="login">
+    <form class="login-card" data-login-form novalidate>
+      <h1 class="login-title">
+        <img class="app-icon" src="assets/app-icon.svg" alt="" width="40" height="40">
+        <span data-app-name></span>
+      </h1>
+      <label class="field">
+        <span>User name</span>
+        <input name="username" type="text" autocomplete="username" required>
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input name="password" type="password" autocomplete="current-password">
+      </label>
+      <p class="field-error" data-login-error hidden>Enter a user name.</p>
+      <button class="button" type="submit"><span class="icon">login</span>Sign in</button>
+    </form>
+  </div>
+
+  <script>
+    for (const el of document.querySelectorAll("[data-app-name]")) el.textContent = document.title;    document.querySelector("[data-year]").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
