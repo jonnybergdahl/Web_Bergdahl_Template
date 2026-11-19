@@ -18,7 +18,7 @@ This repository is a starting template for Bergdahl web apps. When you build an 
 | `index.html` | The shell, all pages and the login screen. |
 | `css/theme.css` | Design tokens (colours, spacing, sizes) for light and dark. |
 | `css/app.css` | Layout and base components (`.card`, `.card-header`, `.grid`, `.table`, `.list`, `.button`, `.icon-button`, `.dropdown`, form controls, `.muted`). |
-| `js/theme.js` | Theme switching. Loaded in `<head>` without `defer` to avoid a flash of the wrong theme. |
+| `js/theme.js` | Theme switching. Loaded in `<head>` without `defer`, after `js/auth.js`, to avoid a flash of the wrong theme. |
 | `js/auth.js` | Placeholder sign-in and logout. Loaded in `<head>` without `defer` so the right screen shows on first paint. |
 | `js/app.js` | Page switching, menu groups, the mobile menu drawer and dropdown menus. Classic script with `defer`. |
 | `js/search.js` | The top-bar search: page index, results list, keyboard handling, phone mode. |
@@ -134,6 +134,7 @@ The Settings page shows every control. Copy its markup:
 - Use only the CSS variables in `css/theme.css` for colour. Never hard-code colours in components or inline styles.
 - When you add a token, define it in all three places in `theme.css`: `:root` (light), the `prefers-color-scheme: dark` block, and `:root[data-theme="dark"]`. The two dark blocks must stay identical.
 - The theme is stored in `localStorage` under the key `theme` with the values `system`, `light` or `dark`. The toggle cycles through them in that order.
+- The saved theme only applies when signed in. While `<html data-auth="out">` (the login screen) the page follows the OS setting, and `js/theme.js` switches on the `auth-change` event. Load `js/auth.js` before `js/theme.js` so `data-auth` is set first.
 - Check every change in both light and dark before you call it done.
 
 ## Icons
