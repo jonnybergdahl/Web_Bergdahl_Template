@@ -28,6 +28,7 @@
       if (!(el.name in saved)) continue;
       if (el.type === "checkbox") el.checked = Boolean(saved[el.name]);
       else el.value = saved[el.name];
+      el.dispatchEvent(new Event("change", { bubbles: true })); // lets controls like js/tags.js update
     }
   }
 

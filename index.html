@@ -17,6 +17,7 @@
   <script src="js/auth.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/app.js" defer></script>
+  <script src="js/tags.js" defer></script>
   <script src="js/settings.js" defer></script>
   <script src="js/search.js" defer></script>
 </head>
@@ -215,6 +216,18 @@
                   </select>
                 </span>
               </label>
+            </div>
+            <div class="form-stack">
+              <!-- Tags input: see js/tags.js. The hidden input holds the tags as a comma-separated list. -->
+              <div class="field">
+                <label for="topics-input">Topics</label>
+                <div class="tags" data-tags data-tags-max="20"
+                     data-tags-suggestions="home-assistant, home-automation, smart-home, esphome, esp32, esp8266, arduino, raspberry-pi, mqtt, iot, 3d-printing, python, c-sharp, c-sharp-library, dotnet, dotnet-core, javascript, css, html, note-taking, notes">
+                  <input id="topics-input" class="tags-input" type="text" autocomplete="off" spellcheck="false" aria-describedby="topics-hint">
+                  <input type="hidden" name="topics" value="home-assistant,esp32">
+                </div>
+                <small class="field-hint" id="topics-hint">Press Enter, comma or space after each topic. Up to 20.</small>
+              </div>
             </div>
           </div>
 

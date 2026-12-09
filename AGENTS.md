@@ -22,6 +22,7 @@ This repository is a starting template for Bergdahl web apps. When you build an 
 | `js/auth.js` | Placeholder sign-in and logout. Loaded in `<head>` without `defer` so the right screen shows on first paint. |
 | `js/app.js` | Page switching, menu groups, the mobile menu drawer and dropdown menus. Classic script with `defer`. |
 | `js/search.js` | The top-bar search: page index, results list, keyboard handling, phone mode. |
+| `js/tags.js` | Tags input (topics), like GitHub's: chips, suggestions, keyboard handling. Load it before `js/settings.js`. |
 | `js/settings.js` | Example settings form: saves named fields to `localStorage` key `settings`. Replace with backend calls in a real app. |
 | `assets/logo.svg` | The Bergdahl logo, used in the README only. Follows the OS theme. |
 | `assets/app-icon.svg` | The app's own icon, shown with the app name at the left of the top bar. A placeholder (stacked layers on brand blue); replace it per app. |
@@ -125,6 +126,8 @@ The Settings page shows every control. Copy its markup:
 - **Text, email, URL, select, textarea**: `<label class="field"><span>Label</span><input …></label>`. Add `<small class="field-hint">…</small>` after the control for help text.
 - **Select**: wrap the `<select>` in `<span class="select">` to get the Material Symbols chevron. Don't use the browser's default arrow.
 - **Checkbox**: `<label class="check"><input type="checkbox"><span>Label<small class="field-hint">…</small></span></label>`. The box uses the accent colour.
+- **Tags (topics)**: copy the Topics field on the Settings page. A `<div class="field">` with a `<label for>` (not a wrapping `<label>`), then `<div class="tags" data-tags>` holding a `.tags-input` text field and a hidden input with the field's `name`. The hidden input holds the tags as a comma-separated list, so the form saves it like any field, and fires `change` when tags are added or removed. Suggestions come from `data-tags-suggestions` (comma-separated); in a real app, replace `suggest()` in `js/tags.js` with a call to the backend. `data-tags-max` sets the limit (default 20). Tags are lower case letters, digits and hyphens, starting with a letter or digit, at most 50 characters. To set tags from a script, set the hidden input's value and dispatch `change` on it.
+- **Showing tags**: `<ul class="tag-row"><li class="tag">name</li></ul>`.
 - **Layout**: `.form-grid` puts fields in responsive columns, `.form-stack` stacks them (use it for checkboxes). Group related settings in cards with a `.card-header`.
 - **Actions**: a `.form-actions` row at the end with one primary `.button` (Save), `.button.secondary` for the rest, and a `.form-status` element with `role="status"` for messages like "Settings saved."
 - Every control needs a visible label. Don't use placeholders as labels.
